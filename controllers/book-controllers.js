@@ -18,8 +18,9 @@ const createBooks = async (req, res) => {
         res.status(201).json(book);
     } 
     catch(error){
-        res.status(400).json({
-            error: error.message
+        console.log(error);
+        return res.status(400).json({
+            message: "Server error"
         });
     }
 };
@@ -31,8 +32,9 @@ const getBooks = async (req, res) => {
         res.json(book);
     } 
     catch(error){
-        res.status(500).json({
-            error: error.message
+        console.log(error);
+        return res.status(500).json({
+            message: "Server error"
         });
     }
 };
@@ -40,17 +42,19 @@ const getBooks = async (req, res) => {
 
 const getSingleBook = async (req, res) => {
     try{
-        const book = await bookLib.findById(req.params.id);
+        const {id} = req.params;
+        const book = await bookLib.findById(id);
         if (!book){
             return res.status(404).json({
-                message: "book not found"
+                message: "Book not found."
             });
         }
-        res.json(book);
+        res.status(200).json(book);
     }
     catch(error){
-        res.status(500).json({
-            error: error.message
+        console.log(error)
+        return res.status(500).json({
+            message: "Server error"
         });
     }
 };
@@ -59,40 +63,57 @@ const getSingleBook = async (req, res) => {
 
 const searchByTitle = async (req, res) => {
     try{
-        const title = req.params.title;
+        const {title} = req.query;
+        if (!title){
+            return res.status(404).json({
+                message: "Book with that title not found."
+            });
+        }
         const books = await bookLib.find({title: {$regex: title, $options: "i"}});
         res.status(200).json(books);
     }
     catch (error){
         console.log(error);
         return res.status(500).json({
-            message: error.message
+            message: "Server error"
         });
     }
 };
 
 const searchByGenre = async (req, res) => {
     try{
-        const genre = req.params.genre;
+        const {genre} = req.query;
+        if (!genre){
+            return res.status(404).json({
+                message: "Books in that genre not found."
+            });
+        }
         const books = await bookLib.find({genre: {$regex: genre, $options: "i"}});
         res.status(200).json(books);
     }
     catch (error){
-        res.status(500).json({
-            message: error.message
+        console.log(error);
+        return res.status(500).json({
+            message: "Server error"
         });
     }
 };
 
 const searchByAuthor = async (req, res) => {
     try{
-        const author = req.params.author;
+        const {author} = req.query;
+        if (!author){
+            return res.status(404).json({
+                message: "Books with author name not found."
+            });
+        }
         const books = await bookLib.find({author: {$regex: author, $options: "i"}});
         res.status(200).json(books);
     }
     catch (error){
-        res.status(500).json({
-            message: error.message
+        console.log(error)
+        return res.status(500).json({
+            message: "Server error"
         });
     }
 };
@@ -108,8 +129,9 @@ const updateBook = async (req, res) => {
         res.json(book);
     }
     catch(error){
-        res.status(400).json({
-            error: error.message
+        console.log(error);
+        return res.status(500).json({
+             message: "Server error"
         });
     }
 };
@@ -127,7 +149,8 @@ const deleteBook = async (req, res) => {
         res.json({message: "Book succesfully deleted"});
     }
     catch(error){
-        res.status(500).json({
+        console.log(error);
+        return res.status(500).json({
             error: error.message
         });
     }

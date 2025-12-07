@@ -129,33 +129,33 @@ when doing this, make sure each book entry is unique otherwise there will be an 
 ### Get all books
 
 ```
-- GET/api/books
+ GET /api/books
 ```
 ### Get a book by id
 
 ```
-- GET/api/books/:id
+ GET /api/books/<insert bookid>
 ```
 ### To update a book
 
 ```
-PUT/api/books/:id
+PUT /api/books/<insert bookid>
 ```
-### To update a book
+### To delete a book
 ```
-DELETE/api/books/:id
+DELETE /api/books/<insert bookid>
 ```
 ### Search by title
 ```
-GET /api/books/search/title/:title
+GET /api/books/search/title?title=<insert-title>
 ```
 ### Search by genre
 ```
-GET /api/books/search/genre/:genre
+GET /api/books/search/genre?genre=<insert-genre>
 ```
 ### Search by author
 ```
-GET /api/books/search/author/:author
+GET /api/books/search/author?author=<insert-author>
 ```
 
 
